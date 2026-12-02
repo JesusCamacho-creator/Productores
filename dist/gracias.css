@@ -1,0 +1,110 @@
+/* Página de bienvenida: misma identidad, siguiente paso claro. */
+.thanks-header{height:102px;border-bottom:1px solid #263d2c80}
+.thanks-header-label{display:flex;align-items:center;gap:10px;font-size:9px;letter-spacing:.15em;color:#92a899}
+.thanks-komvii{width:100px;height:auto}
+.thank-you-main{overflow:clip}
+.thanks-hero{text-align:center;padding-top:65px;padding-bottom:52px;position:relative}
+.thanks-hero:before{content:'';position:absolute;width:760px;height:430px;max-width:100%;top:0;left:50%;transform:translateX(-50%);background:radial-gradient(ellipse,#0dbb4430,transparent 66%);z-index:-1;pointer-events:none}
+.success-label{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid #2d724e;background:#0a261b99;border-radius:999px;padding:8px 16px;color:#acf5c4;font-size:9px;letter-spacing:.11em;line-height:1.5}
+.success-label svg{width:17px;height:17px;stroke:#32ed82;stroke-width:2.5;flex-shrink:0}
+.thanks-hero h1{font-size:clamp(42px,5.2vw,70px);font-weight:750;letter-spacing:-.055em;line-height:1.12;margin:25px auto 23px;max-width:980px}
+.thanks-hero h1>span{color:#a6f5bf}
+.thanks-lead{font-size:16px;line-height:1.75;max-width:630px;margin:0 auto;color:#a5b2a9}
+.thanks-lead strong{color:#e6ede6;font-weight:550}
+.next-actions{max-width:750px;margin:35px auto 28px}
+.next-actions>.eyebrow{justify-content:center;font-size:9px;letter-spacing:.16em;margin:0 0 16px;color:#92a598}
+.next-actions-grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid #2c4836;border-radius:16px;background:#0a170f91;text-align:left;overflow:hidden}
+.next-actions-grid a{display:flex;align-items:center;gap:14px;padding:18px 21px;transition:background .2s}
+.next-actions-grid a+a{border-left:1px solid #2c4836}
+.next-actions-grid a:hover{background:#15392280}
+.action-number{display:grid;place-items:center;width:34px;height:34px;flex-shrink:0;border:1px solid #315640;border-radius:50%;font-family:var(--heading);font-size:11px;color:#a7ecc0}
+.next-actions-grid a>span:nth-child(2){font-size:12px;font-weight:550;line-height:1.5}
+.next-actions-grid small{display:block;font-size:10px;font-weight:400;color:#7f998a;margin-top:4px}
+.next-actions-grid i{font-style:normal;font-size:21px;color:#5a9b73;margin-left:auto}
+.booking-group{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:425px;margin-inline:auto}
+.booking-group .button.button-primary{min-height:66px;overflow:hidden;animation:booking-glow 3.8s ease-in-out infinite}
+.booking-link:after{content:'';position:absolute;top:-70%;left:-50%;width:30%;height:250%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,#eaffee66,transparent);pointer-events:none;animation:booking-shine 6.5s ease-in-out infinite;z-index:-1}
+.training-link{display:inline-flex;gap:8px;align-items:center;justify-content:center;font-size:11px;line-height:1.5;padding:9px 4px;min-height:36px;color:#a6b9ac;text-decoration:underline;text-decoration-color:#51695b;text-underline-offset:4px;transition:color .2s,text-decoration-color .2s;text-align:center}
+.training-link>span{font-size:15px;text-decoration:none;color:#85bf9a}
+.training-link:hover{color:#d5f9dd;text-decoration-color:#a4e8b8}
+.thanks-scroll{display:grid;place-items:center;width:32px;height:42px;margin:30px auto 0;color:#73b18b;font-size:22px}
+.thanks-scroll span{animation:scroll-invite 2.8s ease-in-out infinite}
+.diagnostic-section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:48px 95px;padding-top:60px;padding-bottom:100px;border-top:1px solid #263d2c80;align-items:start}
+.step-pill{display:inline-grid;place-items:center;width:32px;height:26px;border:1px solid #396046;border-radius:8px;font-family:var(--heading);font-size:10px;letter-spacing:0;color:#b4e9c1}
+.diagnostic-copy h2{font-size:clamp(39px,4.3vw,57px);margin-bottom:25px}
+.diagnostic-copy>p{font-size:14px}
+.diagnostic-copy .diagnostic-intro{font-size:18px;line-height:1.65;color:#a6b6aa;margin-bottom:20px}
+.diagnostic-list{list-style:none;padding:0;margin:28px 0;font-size:14px;color:#c4d0c8}
+.diagnostic-list li{position:relative;padding-left:30px;margin-bottom:18px;line-height:1.55}
+.diagnostic-list li:before{content:'✓';position:absolute;left:0;top:0;color:#3ae67d;font-size:15px}
+.clarity-note{border-left:2px solid #2da661;padding:3px 0 3px 19px;display:flex;gap:14px;align-items:start;margin-top:29px}
+.clarity-note>span{font-size:24px;line-height:1;color:#61dc90}
+.clarity-note p{font-size:14px;line-height:1.7;margin:0;color:#98afa0}
+.diagnostic-card{border:1px solid #38734c;border-radius:24px;background:radial-gradient(ellipse at 50% 16%,#0d713838,transparent 55%),linear-gradient(145deg,#10271aeb,#06140cf2);padding:27px 30px 24px;box-shadow:0 30px 100px #0005,inset 0 1px 0 #b7ffcb12;position:relative;isolation:isolate}
+.session-topline{display:flex;align-items:center;justify-content:space-between;color:#91c8a4;font-size:9px;letter-spacing:.12em}
+.session-topline>span{display:flex;align-items:center;gap:8px}
+.session-topline .live-dot{height:5px;width:5px}
+.session-topline img{width:23px;height:auto}
+.session-art{width:210px;height:180px;max-width:100%;position:relative;margin:15px auto 18px;display:grid;place-items:center;perspective:600px}
+.session-orbit{position:absolute;border:1px solid #29d27140;border-radius:50%;width:205px;height:122px;transform:rotate(-27deg)}
+.orbit-two{width:164px;height:164px;border-color:#57d9871c;transform:rotate(35deg)}
+.session-spark{position:absolute;top:52px;right:12px;width:5px;height:5px;background:#75ffa9;border-radius:50%;box-shadow:0 0 18px 3px #16ee6c80}
+.session-calendar{width:124px;height:124px;display:grid;place-items:center;border:1px solid #6bffa87d;border-radius:28px;background:linear-gradient(140deg,#14552e,#062612);box-shadow:0 0 60px #0ac45526,inset 0 1px 2px #b3ffd633;transform:rotate(-8deg);animation:calendar-float 7s ease-in-out infinite}
+.session-calendar svg{width:76px;height:76px;stroke:#b4fbd2;stroke-width:3;filter:drop-shadow(0 0 8px #1bfe7966)}
+.diagnostic-card>.eyebrow{font-size:8px;letter-spacing:.13em;margin-bottom:12px;color:#8db49a}
+.diagnostic-card h3{font-size:40px;font-weight:700;line-height:1.13;margin-bottom:16px}
+.session-description{font-size:13px;line-height:1.65;margin-bottom:0;color:#9eafa4;max-width:290px}
+.session-divider{height:1px;background:linear-gradient(90deg,#4d755c88,#4d755c22);margin:24px 0 22px}
+.diagnostic-card h4{font-family:var(--heading);font-size:15px;letter-spacing:-.025em;margin:0 0 7px;font-weight:650}
+.session-availability{font-size:11px;line-height:1.7;color:#859d8c;margin-bottom:20px;max-width:290px}
+.diagnostic-card .button.button-primary{font-size:12px;grid-template-columns:31px minmax(0,1fr) 31px;padding-inline:10px}
+.diagnostic-card .button.button-primary .button-arrow{width:29px;height:29px}
+.diagnostic-card .training-link{font-size:10px}
+.session-important{grid-column:1/-1;display:grid;grid-template-columns:180px minmax(0,1fr);gap:35px;border-top:1px solid #2b4534;border-bottom:1px solid #2b4534;padding:29px 0;margin-top:12px}
+.important-heading{display:flex;align-items:center;gap:12px;align-self:start;padding-top:3px}
+.important-heading>span{width:23px;height:23px;border-radius:50%;border:1px solid #456b52;color:#a6c7b1;display:grid;place-items:center;font-size:12px;font-family:var(--heading)}
+.important-heading h3{font-size:13px;letter-spacing:.02em;font-weight:650}
+.session-important p{font-size:12px;line-height:1.8;color:#8fa496;margin-bottom:13px}
+.session-important p:last-child{margin-bottom:0}
+.session-important strong{font-weight:500;color:#bcd3c4}
+.training-section{padding:90px 0 75px;background:radial-gradient(ellipse at 50% 50%,#0c542b1f,transparent 70%),#07140c70;border-block:1px solid #1d392844}
+.training-heading{display:flex;justify-content:space-between;align-items:end;gap:55px;margin-bottom:45px}
+.training-heading h2{font-size:clamp(38px,4.1vw,54px)}
+.training-heading>p{max-width:260px;font-size:14px;line-height:1.75;margin-bottom:4px}
+.training-missions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
+.training-missions article{border:1px solid #2d4a37;border-radius:16px;background:linear-gradient(150deg,#10251a99,#08110bbf);overflow:hidden;transition:border-color .25s}
+.training-missions article:hover{border-color:#4a8c61}
+.training-mission-art{position:relative;padding:14px 0 0;background:radial-gradient(ellipse at 50% 60%,#16bf4433,transparent 68%)}
+.training-mission-art img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 12px 12px #0008)}
+.training-mission-copy{padding:20px 18px 24px}
+.training-mission-copy>span{font-size:8px;letter-spacing:.13em;color:#65d48e;display:block;margin-bottom:11px}
+.training-mission-copy h3{font-size:18px;line-height:1.35;letter-spacing:-.035em;margin-bottom:12px;font-weight:600}
+.training-mission-copy p{font-size:11px;line-height:1.65;margin:0;color:#93a497}
+.execution-reminder{text-align:center;margin-top:48px}
+.execution-reminder>p{font-size:14px;color:#afc1b5;margin-bottom:20px}
+.execution-sequence{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:13px 17px;font-size:12px;line-height:1.5}
+.execution-sequence strong{font-weight:550;color:#d4e3d8}
+.execution-sequence>span{color:#54c47e;font-size:17px}
+.execution-reminder>.training-link{margin-top:20px}
+.after-booking{padding-top:100px;padding-bottom:95px}
+.after-heading{text-align:center;margin-bottom:53px}
+.after-heading>.eyebrow{justify-content:center;margin-bottom:17px}
+.after-heading h2{font-size:clamp(35px,4.1vw,51px)}
+.after-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:35px;margin:0;padding:0}
+.after-steps li{position:relative}
+.after-steps li:not(:last-child):after{content:'';position:absolute;top:23px;left:70px;right:-10px;height:1px;background:linear-gradient(90deg,#467457,#1f3e2b)}
+.after-number{display:grid;place-items:center;width:47px;height:47px;border:1px solid #42664f;background:#0e2217;border-radius:50%;font-size:13px;color:#a0e4b7;font-family:var(--heading);margin-bottom:22px}
+.after-steps h3{font-size:15px;letter-spacing:-.02em;line-height:1.65;font-weight:500;color:#c5d4ca;max-width:225px}
+.thanks-final{position:relative;padding:76px 0 85px;text-align:center;border-top:1px solid #2b45348c;background:radial-gradient(ellipse at 50% 105%,#0d9c4130,transparent 65%)}
+.thanks-final .eyebrow{justify-content:center;margin-bottom:20px}
+.thanks-final h2{font-size:clamp(37px,4.3vw,57px);max-width:850px;margin:auto}
+.thanks-final-copy{color:#9ab1a2;font-size:16px;margin:22px auto 31px}
+.motion-paused .booking-link,.motion-paused .booking-link:after,.motion-paused .session-calendar,.motion-paused .thanks-scroll span{animation-play-state:paused!important}
+@keyframes booking-glow{0%,100%{box-shadow:0 8px 22px #06ce492e,0 20px 55px #04bd3e24,inset 0 1px 0 #ccffdb80}50%{box-shadow:0 9px 28px #06ce4950,0 20px 65px #04bd3e38,inset 0 1px 0 #ccffdb99}}
+@keyframes booking-shine{0%,62%{left:-50%;opacity:0}65%{opacity:.8}83%,100%{left:140%;opacity:0}}
+@keyframes calendar-float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-9px) rotate(-3deg)}}
+@keyframes scroll-invite{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(5px);opacity:1}}
+@media(max-width:1000px){.diagnostic-section{gap:45px}.training-missions{gap:10px}.training-mission-copy{padding:16px 12px 20px}.training-mission-copy h3{font-size:16px}.diagnostic-card{padding:24px}.diagnostic-card h3{font-size:35px}.after-steps{gap:23px}.after-steps h3{font-size:14px}}
+@media(max-width:760px){.thanks-header{height:83px;gap:20px}.thanks-header-label{display:none}.thanks-komvii{width:85px}.thanks-hero{padding-top:37px;padding-bottom:35px}.success-label{font-size:7px;letter-spacing:.08em;padding:8px 12px;gap:7px}.success-label svg{width:15px;height:15px}.thanks-hero h1{font-size:clamp(34px,8.2vw,53px);margin-top:23px;margin-bottom:23px;line-height:1.16}.thanks-lead{font-size:14px;line-height:1.75;max-width:470px}.next-actions{margin-top:30px;margin-bottom:25px;max-width:470px}.next-actions>.eyebrow{font-size:8px;margin-bottom:14px}.next-actions-grid{grid-template-columns:1fr}.next-actions-grid a{padding:15px 17px;gap:13px}.next-actions-grid a+a{border-left:0;border-top:1px solid #2c4836}.next-actions-grid a>span:nth-child(2){font-size:12px}.next-actions-grid small{font-size:10px;margin-top:3px}.action-number{width:30px;height:30px;font-size:10px}.booking-group{max-width:425px;gap:10px}.booking-group .button.button-primary{min-height:64px;font-size:12px;grid-template-columns:31px minmax(0,1fr) 31px;padding-inline:12px}.booking-group .button.button-primary .button-arrow{width:29px;height:29px}.training-link{font-size:10px;min-height:38px}.thanks-scroll{margin-top:17px;height:32px}.diagnostic-section{grid-template-columns:1fr;padding-top:48px;padding-bottom:62px;gap:38px}.diagnostic-copy{max-width:540px;margin-inline:auto}.diagnostic-copy h2{font-size:40px;margin-bottom:23px}.diagnostic-copy .eyebrow{font-size:9px;margin-bottom:23px}.diagnostic-copy .diagnostic-intro{font-size:17px}.diagnostic-copy>p{font-size:13px}.diagnostic-list{font-size:13px;margin:24px 0}.diagnostic-list li{margin-bottom:17px;padding-left:27px}.clarity-note{margin-top:24px;padding-left:15px;gap:12px}.clarity-note p{font-size:13px}.diagnostic-card{width:100%;max-width:470px;margin-inline:auto;padding:23px;border-radius:20px}.session-art{height:165px;margin-top:14px;margin-bottom:16px}.diagnostic-card>.eyebrow{font-size:8px;margin-bottom:13px}.diagnostic-card h3{font-size:38px}.session-description{font-size:13px;max-width:320px}.diagnostic-card .booking-group{max-width:none}.diagnostic-card .button.button-primary{font-size:11px}.session-important{grid-template-columns:1fr;gap:18px;margin-top:0;padding:25px 0}.session-important p{font-size:12px;line-height:1.8}.important-heading{padding:0}.training-section{padding:60px 0 49px}.training-heading{display:block;margin-bottom:29px}.training-heading .eyebrow{font-size:9px;margin-bottom:22px}.training-heading h2{font-size:38px}.training-heading>p{max-width:350px;margin-top:23px;font-size:13px}.training-missions{grid-template-columns:1fr;gap:12px;max-width:540px;margin-inline:auto}.training-missions article{display:grid;grid-template-columns:118px minmax(0,1fr);align-items:center;border-radius:14px}.training-mission-art{padding:4px 0}.training-mission-copy{padding:18px 14px 18px 0}.training-mission-copy>span{font-size:8px;margin-bottom:7px}.training-mission-copy h3{font-size:17px;line-height:1.3;margin-bottom:8px}.training-mission-copy p{font-size:11px;line-height:1.6}.execution-reminder{margin-top:33px}.execution-reminder>p{font-size:13px;max-width:260px;margin:0 auto 23px}.execution-sequence{display:grid;grid-template-columns:1fr;gap:9px;font-size:12px}.execution-sequence>span{transform:rotate(90deg);font-size:15px;line-height:1}.execution-reminder>.training-link{margin-top:22px}.after-booking{padding-top:62px;padding-bottom:59px}.after-heading{text-align:left;margin-bottom:33px}.after-heading>.eyebrow{justify-content:start;font-size:9px}.after-heading h2{font-size:36px;max-width:320px}.after-steps{grid-template-columns:1fr;gap:0;max-width:540px;margin-inline:auto}.after-steps li{display:grid;grid-template-columns:45px minmax(0,1fr);align-items:start;gap:21px;padding-bottom:28px}.after-steps li:last-child{padding-bottom:0}.after-number{width:40px;height:40px;margin:0;font-size:11px}.after-steps h3{padding-top:6px;max-width:100%;font-size:14px;line-height:1.6}.after-steps li:not(:last-child):after{top:48px;bottom:8px;left:20px;right:auto;height:auto;width:1px;background:linear-gradient(180deg,#467457,#1f3e2b)}.thanks-final{padding:55px 0 62px}.thanks-final .eyebrow{font-size:9px}.thanks-final h2{font-size:36px;line-height:1.2;max-width:350px}.thanks-final-copy{font-size:14px;margin-top:20px;margin-bottom:27px}}
+@media(max-width:370px){.thanks-hero h1{font-size:32px}.booking-group .button.button-primary{font-size:11px}.training-missions article{grid-template-columns:99px minmax(0,1fr)}.training-mission-copy h3{font-size:16px}.diagnostic-card{padding:20px}.diagnostic-card .button.button-primary{font-size:10px;grid-template-columns:27px minmax(0,1fr) 27px}.diagnostic-card .button.button-primary .button-arrow{width:26px;height:26px}}
+@media(prefers-reduced-motion:reduce){.booking-group .booking-link,.booking-link:after,.session-calendar,.thanks-scroll span{animation:none!important}.booking-link:after{display:none}}

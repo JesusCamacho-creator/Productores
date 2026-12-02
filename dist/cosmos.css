@@ -1,0 +1,46 @@
+/* Atmósfera espacial y movimiento de Punto de Quiebre. */
+body{background:#030805;isolation:isolate}
+.space-background{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 8% 18%,#0d683e32,transparent 45%),radial-gradient(ellipse at 94% 72%,#0f7d3233,transparent 48%),radial-gradient(ellipse at 46% 46%,#0b3f2315,transparent 60%),#030805;contain:strict}
+.space-background canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.95}
+.space-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 30%,#01050366 100%)}
+.space-progress{position:fixed;top:0;left:0;width:100%;height:2px;z-index:45;background:linear-gradient(90deg,#0bc846,#b9ffb3);transform:scaleX(0);transform-origin:left;box-shadow:0 0 10px #0ed75355;pointer-events:none}
+.announcement,.header,main,.footer{position:relative;z-index:1}
+.manifesto{background:linear-gradient(110deg,#0c2015d9,#06100ab3)}
+.build-statement{background:radial-gradient(ellipse at 75% 80%,#1357262b,transparent 65%),#070f0a9c}
+.missions-section{background:#03090673}
+.mentor-section{background:#08120cb8}
+.before-after-section{background:#060f0aa3}
+.offer-section{background:radial-gradient(ellipse at 72% 50%,#145b2b29,transparent 58%),#05110a99}
+.final-section{background:radial-gradient(ellipse at 50% 110%,#194e2940,transparent 65%),#06100980}
+.offer-card{background:linear-gradient(155deg,#13271bed,#07140ced);box-shadow:0 24px 80px #0005;border-color:#446f3c}
+
+/* Columnas simétricas: el centro del texto coincide con el centro del botón. */
+.button.button-primary{position:relative;display:grid;grid-template-columns:38px minmax(0,1fr) 38px;gap:0;align-items:center;min-height:66px;padding:12px 14px;border:1px solid #43ed79;border-radius:999px;text-align:center;font-size:13px;font-weight:750;line-height:1.35;color:#03180b;background:linear-gradient(112deg,#19e862 0%,#0dd54d 55%,#06bb3d 100%);box-shadow:0 8px 22px #06ce492e,0 20px 55px #04bd3e24,inset 0 1px 0 #ccffdb80;isolation:isolate;transition:transform .25s ease,box-shadow .25s ease,filter .25s ease}
+.button.button-primary:before{content:'';position:absolute;inset:1px;border-radius:inherit;background:linear-gradient(180deg,#ffffff20,transparent 48%);pointer-events:none;z-index:-1}
+.cta-label{grid-column:2;display:block;min-width:0;text-align:center;letter-spacing:.005em}
+.button.button-primary .button-arrow{grid-column:3;justify-self:end;display:grid;place-items:center;width:35px;height:35px;border-radius:50%;background:#003c1817;border:1px solid #005f2417;color:#032d12;transition:transform .25s ease,background .25s ease}
+.button-arrow svg{width:18px;height:18px;stroke-width:1.8}
+.button.button-primary:hover{background:linear-gradient(112deg,#25ee6c 0%,#12df56 55%,#0ac747 100%);transform:translateY(-3px);box-shadow:0 12px 28px #06ce4940,0 24px 70px #04bd3e30,inset 0 1px 0 #ccffdb99}
+.button.button-primary:hover .button-arrow{transform:translateX(2px);background:#003c1824}
+.button.button-primary:active{transform:translateY(-1px) scale(.992)}
+.button.button-primary:focus-visible{outline:2px solid #d3ffda;outline-offset:5px}
+.cta-group{gap:17px}
+.offer-card .cta-group{gap:15px}
+.header-cta{border-radius:999px;background:#12221738;transition:background .2s ease,border-color .2s ease}
+.header-cta:hover{border-color:#5d8b53;background:#17332066}
+
+/* La traslación al desplazarse y la flotación se aplican a capas distintas. */
+.cosmos-enabled .hero-visual,.cosmos-enabled .mission-art{perspective:1100px;transform:translate3d(0,var(--space-shift,0px),0);will-change:transform}
+.cosmos-enabled .hero-v2 .cover-frame,.cosmos-enabled .mission-art img{animation:mockup-drift var(--float-duration,8s) ease-in-out infinite;animation-delay:var(--float-delay,0s);transform-origin:50% 50%;backface-visibility:hidden}
+.cosmos-enabled .hero-v2 .cover-frame{box-shadow:0 25px 75px #0006,0 0 55px #0ee6540a;border-color:#315c3c}
+.cosmos-enabled .mission-art:before{inset:10% 2%;background:radial-gradient(ellipse,#0be74b16,transparent 72%);filter:blur(18px)}
+.cosmos-enabled .mission-art img{filter:drop-shadow(0 20px 24px #0007)}
+.motion-paused .cover-frame,.motion-paused .mission-art img{animation-play-state:paused!important}
+@keyframes mockup-drift{0%,100%{transform:translate3d(0,0,0) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) rotateZ(-.3deg)}50%{transform:translate3d(0,-10px,0) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) rotateZ(.3deg)}}
+
+/* El contenido queda visible si JavaScript no está disponible. */
+.reveal-ready{transition:opacity .75s ease,transform .85s cubic-bezier(.2,.65,.25,1),filter .75s ease;transition-delay:var(--reveal-delay,0ms)}
+.reveal-ready:not(.is-visible){opacity:0;transform:translate3d(0,22px,0);filter:blur(3px)}
+.reveal-ready.is-visible,.reveal-ready:focus-within{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+@media(max-width:760px){.button.button-primary{min-height:64px;padding:11px 13px;grid-template-columns:35px minmax(0,1fr) 35px;font-size:12px;box-shadow:0 7px 20px #06ce4930,0 17px 42px #04bd3e21}.button.button-primary .button-arrow{width:32px;height:32px}.button-arrow svg{width:17px;height:17px}.cta-group{gap:16px}.reveal-ready:not(.is-visible){transform:translate3d(0,16px,0);filter:blur(2px)}.space-background canvas{opacity:.88}}
+@media(prefers-reduced-motion:reduce){.space-background canvas{display:none}.space-progress{display:none}.cosmos-enabled .hero-visual,.cosmos-enabled .mission-art,.cosmos-enabled .cover-frame,.cosmos-enabled .mission-art img{animation:none!important;transform:none!important;will-change:auto}.reveal-ready,.reveal-ready:not(.is-visible){opacity:1!important;transform:none!important;filter:none!important;transition:none!important}.button.button-primary:hover,.button.button-primary:active,.button.button-primary:hover .button-arrow{transform:none}.space-background{background:radial-gradient(ellipse at 8% 18%,#0a522224,transparent 45%),radial-gradient(ellipse at 94% 72%,#0c6b2920,transparent 48%),radial-gradient(circle at 18% 30%,#96ffc273 .7px,transparent 1.2px),radial-gradient(circle at 82% 57%,#0cda584d .9px,transparent 1.5px),#030805}}

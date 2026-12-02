@@ -1,0 +1,10 @@
+{
+  "name": "punto-de-quiebre",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node preview.mjs",
+    "check": "node --check dist/app.js && node --check dist/cosmos.js && node --check netlify/functions/meta-events.mjs"
+  }
+}
