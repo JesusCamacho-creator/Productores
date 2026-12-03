@@ -7,33 +7,11 @@
   };
   const product = document.body.dataset.product === 'komvii-partners'
     ? products['komvii-partners'] : products['punto-de-quiebre'];
-  const consentKey = 'pdq_privacy_v1';
-  const consentMaxAge = 183 * 24 * 60 * 60 * 1000;
+  const isTest = new URLSearchParams(location.search).get('meta_test') === '1';
   let tracking = false;
   let pixelLoaded = false;
   let viewTracked = false;
-  const isTest = new URLSearchParams(location.search).get('meta_test') === '1';
-  const banner = document.getElementById('cookie-banner');
 
-  function readConsent() {
-    try {
-      const value = JSON.parse(localStorage.getItem(consentKey));
-      return value && Date.now() - value.at < consentMaxAge ? value.choice : null;
-    } catch { return null; }
-  }
-  function writeConsent(choice) {
-    try { localStorage.setItem(consentKey, JSON.stringify({ choice, at: Date.now() })); } catch {}
-    banner.hidden = true;
-    if (choice === 'accepted') startTracking();
-    else {
-      tracking = false;
-      if (window.fbq) window.fbq('consent', 'revoke');
-      for (const key of ['_fbp', '_fbc']) {
-        document.cookie = `${key}=; Max-Age=0; path=/; SameSite=Lax`;
-        document.cookie = `${key}=; Max-Age=0; path=/; domain=${location.hostname}; SameSite=Lax`;
-      }
-    }
-  }
   function cookie(name) {
     return document.cookie.split('; ').find(value => value.startsWith(name + '='))?.slice(name.length + 1) || '';
   }
@@ -82,9 +60,6 @@
     }, { threshold: 0.15 });
     observer.observe(offer);
   }
-  document.getElementById('cookies-accept').addEventListener('click', () => writeConsent('accepted'));
-  document.getElementById('cookies-reject').addEventListener('click', () => writeConsent('rejected'));
-  document.getElementById('cookie-preferences').addEventListener('click', () => { banner.hidden = false; });
   document.querySelectorAll('.checkout').forEach(link => link.addEventListener('click', () => track('InitiateCheckout')));
   document.querySelectorAll('.whatsapp').forEach(link => link.addEventListener('click', () => track('Contact')));
   document.querySelectorAll('[data-open-dialog]').forEach(button => button.addEventListener('click', () => {
@@ -97,23 +72,6 @@
       if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
     }});
   });
-  document.querySelectorAll('[data-vimeo-id]').forEach(button => button.addEventListener('click', () => {
-    const id = encodeURIComponent(button.dataset.vimeoId);
-    const title = button.dataset.vimeoTitle || 'Video';
-    const wrapper = document.createElement('div');
-    wrapper.style.cssText = 'padding:56.25% 0 0 0;position:relative;';
-    const iframe = document.createElement('iframe');
-    iframe.src = `https://player.vimeo.com/video/${id}?autoplay=1&autopause=0&player_id=0&app_id=58479`;
-    iframe.frameBorder = '0';
-    iframe.allow = 'autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share';
-    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-    iframe.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;';
-    iframe.title = title;
-    wrapper.appendChild(iframe);
-    button.replaceWith(wrapper);
-  }));
   document.getElementById('year').textContent = new Date().getFullYear();
-  const consent = readConsent();
-  if (consent !== 'rejected') startTracking();
-  if (!consent) banner.hidden = false;
+  startTracking();
 })();
