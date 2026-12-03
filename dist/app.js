@@ -97,8 +97,23 @@
       if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
     }});
   });
+  document.querySelectorAll('[data-vimeo-id]').forEach(button => button.addEventListener('click', () => {
+    const id = encodeURIComponent(button.dataset.vimeoId);
+    const title = button.dataset.vimeoTitle || 'Video';
+    const wrapper = document.createElement('div');
+    wrapper.style.cssText = 'padding:56.25% 0 0 0;position:relative;';
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://player.vimeo.com/video/${id}?autoplay=1&autopause=0&player_id=0&app_id=58479`;
+    iframe.frameBorder = '0';
+    iframe.allow = 'autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share';
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;';
+    iframe.title = title;
+    wrapper.appendChild(iframe);
+    button.replaceWith(wrapper);
+  }));
   document.getElementById('year').textContent = new Date().getFullYear();
   const consent = readConsent();
-  if (consent === 'accepted') startTracking();
-  else if (!consent) banner.hidden = false;
+  if (consent !== 'rejected') startTracking();
+  if (!consent) banner.hidden = false;
 })();

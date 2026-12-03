@@ -30,6 +30,12 @@
 .thanks-scroll{display:grid;place-items:center;width:32px;height:42px;margin:30px auto 0;color:#73b18b;font-size:22px}
 .thanks-scroll span{animation:scroll-invite 2.8s ease-in-out infinite}
 .thanks-video{max-width:860px;margin:34px auto 0;border-radius:18px;overflow:hidden;border:1px solid #2d724e80;background:#06140c;box-shadow:0 24px 70px #0008,0 0 45px #0dbb441a}
+.thanks-video-facade{width:100%;aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;border:0;padding:24px;cursor:pointer;color:#e6ede6;background:radial-gradient(ellipse at 50% 45%,#0f4f2855,transparent 65%),linear-gradient(155deg,#0c2115,#040c07);transition:background .25s}
+.thanks-video-badge{display:inline-flex;align-items:center;gap:8px;font-size:9px;letter-spacing:.15em;color:#9fd8b2;border:1px solid #2d724e80;background:#0a2215b3;border-radius:999px;padding:6px 14px}
+.thanks-video-play{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#34ea7d,#13b955);color:#04150a;box-shadow:0 0 36px #1ae66c55,inset 0 1px 0 #d6ffe5aa;transition:transform .2s,box-shadow .2s}
+.thanks-video-play svg{width:30px;height:30px;fill:currentColor}
+.thanks-video-facade:hover .thanks-video-play{transform:scale(1.07);box-shadow:0 0 48px #1ae66c88,inset 0 1px 0 #d6ffe5cc}
+.thanks-video-caption{font-size:13px;color:#9eb5a6}
 .diagnostic-section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:48px 95px;padding-top:60px;padding-bottom:100px;border-top:1px solid #263d2c80;align-items:start}
 .step-pill{display:inline-grid;place-items:center;width:32px;height:26px;border:1px solid #396046;border-radius:8px;font-family:var(--heading);font-size:10px;letter-spacing:0;color:#b4e9c1}
 .diagnostic-copy h2{font-size:clamp(39px,4.3vw,57px);margin-bottom:25px}
