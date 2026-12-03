@@ -14,7 +14,7 @@ http.createServer(async (request, response) => {
   const page = pathname === '/' ? '/index.html' :
     /^\/(gracias-por-tu-compra|komvii-partners)\/?$/.test(pathname) ? pathname.replace(/\/$/, '') + '.html' : pathname;
   const file = path.resolve(root, '.' + page);
-  if (!file.startsWith(root + '/')) { response.writeHead(403); response.end(); return; }
+  if (!file.startsWith(root + path.sep)) { response.writeHead(403); response.end(); return; }
   try {
     const contents = await readFile(file);
     response.writeHead(200, { 'Content-Type': types[path.extname(file)] || 'application/octet-stream' });
