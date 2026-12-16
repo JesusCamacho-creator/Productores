@@ -72,6 +72,31 @@
       if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
     }});
   });
+  function propagateCheckoutParams() {
+    const allowed = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id', 'fbclid', 'gclid'];
+    const current = new URLSearchParams(location.search);
+    let stored = {};
+    try { stored = JSON.parse(sessionStorage.getItem('pdq_utm_v1') || '{}'); } catch {}
+    const merged = { ...stored };
+    for (const key of allowed) {
+      const val = current.get(key);
+      if (val) merged[key] = val.slice(0, 500);
+    }
+    try {
+      if (Object.keys(merged).length) sessionStorage.setItem('pdq_utm_v1', JSON.stringify(merged));
+    } catch {}
+    if (!Object.keys(merged).length) return;
+    document.querySelectorAll('a.checkout, a[href*="app.komvii.com/checkout"]').forEach(link => {
+      try {
+        const url = new URL(link.href);
+        for (const [key, val] of Object.entries(merged)) {
+          if (key !== 'src' && val) url.searchParams.set(key, val);
+        }
+        link.href = url.toString();
+      } catch {}
+    });
+  }
+  propagateCheckoutParams();
   document.getElementById('year').textContent = new Date().getFullYear();
   startTracking();
 })();
