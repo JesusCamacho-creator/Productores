@@ -96,7 +96,57 @@
       } catch {}
     });
   }
+  function startKomviiAnalytics() {
+    try {
+      const trackUrl = 'https://dashboard.komvii-afiliados.com/api/track?token=whk_1f571d9e731b419c8ec48dda63592ec0&funnel=producers';
+      const ua = navigator.userAgent.toLowerCase();
+      const device = /ipad|tablet|playbook|silk/.test(ua) || (/android/.test(ua) && !/mobile/.test(ua))
+        ? 'tablet'
+        : (/mobi|iphone|ipod|android|blackberry|iemobile|opera mini/.test(ua) || window.innerWidth < 768 ? 'mobile' : 'desktop');
+      const key = 'hit_producers_' + new Date().toISOString().slice(0, 10);
+      const isNew = !localStorage.getItem(key);
+      if (isNew) localStorage.setItem(key, '1');
+      const page = window.location.pathname;
+      const startedAt = Date.now();
+      let sentEngagement = false;
+      fetch(trackUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ event: 'pageview', page, unique: isNew, device, funnel: 'producers' }),
+        keepalive: true
+      }).catch(() => {});
+      const sendEngagement = () => {
+        if (sentEngagement) return;
+        sentEngagement = true;
+        const durationSeconds = Math.round((Date.now() - startedAt) / 1000);
+        fetch(trackUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ event: 'engagement', page, device, durationSeconds, under30s: durationSeconds < 30, funnel: 'producers' }),
+          keepalive: true
+        }).catch(() => {});
+      };
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') sendEngagement();
+      });
+      window.addEventListener('pagehide', sendEngagement);
+      const sendCheckout = () => {
+        fetch(trackUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ event: 'checkout_initiated', page, device, funnel: 'producers' }),
+          keepalive: true
+        }).catch(() => {});
+      };
+      window.trackKomviiCheckout = sendCheckout;
+      document.addEventListener('click', event => {
+        const target = event.target && event.target.closest ? event.target.closest('[data-track-checkout]') : null;
+        if (target) sendCheckout();
+      });
+    } catch {}
+  }
   propagateCheckoutParams();
   document.getElementById('year').textContent = new Date().getFullYear();
   startTracking();
+  startKomviiAnalytics();
 })();
