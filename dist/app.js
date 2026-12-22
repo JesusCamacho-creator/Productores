@@ -112,7 +112,15 @@
       fetch(trackUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ event: 'pageview', page, unique: isNew, device, funnel: 'producers' }),
+        body: JSON.stringify({
+          event: 'pageview',
+          page,
+          referrer: document.referrer || '',
+          query: window.location.search || '',
+          unique: isNew,
+          device,
+          funnel: 'producers'
+        }),
         keepalive: true
       }).catch(() => {});
       const sendEngagement = () => {
