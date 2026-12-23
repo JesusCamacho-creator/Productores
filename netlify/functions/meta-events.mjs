@@ -4,7 +4,8 @@ const PIXEL_ID = '1922084565843594';
 const EVENTS = new Set(['PageView', 'ViewContent', 'InitiateCheckout', 'Contact']);
 const PRODUCTS = {
   'punto-de-quiebre': { id: 'punto-de-quiebre', name: 'Punto de Quiebre', value: 9.90 },
-  'komvii-partners': { id: 'komvii-partners', name: 'Komvii Partners', value: 297 }
+  'komvii-partners': { id: 'komvii-partners', name: 'Komvii Partners', value: 297 },
+  'productores-premium': { id: 'productores-premium', name: 'Productores Premium', value: 15 }
 };
 const headers = { 'Cache-Control': 'no-store', 'Content-Type': 'application/json', 'X-Content-Type-Options': 'nosniff' };
 const reply = (data, status = 200) => new Response(JSON.stringify(data), { status, headers });
@@ -39,7 +40,10 @@ export default async (request, context) => {
     user_data: userData };
   if (body.event_name === 'ViewContent' || body.event_name === 'InitiateCheckout') {
     const product = /^\/komvii-partners(?:\.html)?\/?$/.test(source.pathname)
-      ? PRODUCTS['komvii-partners'] : PRODUCTS['punto-de-quiebre'];
+      ? PRODUCTS['komvii-partners']
+      : /^\/productores-premium(?:\.html)?\/?$/.test(source.pathname)
+        ? PRODUCTS['productores-premium']
+        : PRODUCTS['punto-de-quiebre'];
     event.custom_data = { content_name: product.name, content_ids: [product.id],
       content_type: 'product', currency: 'USD', value: product.value,
       ...(body.event_name === 'InitiateCheckout' ? { num_items: 1 } : {}) };

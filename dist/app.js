@@ -3,10 +3,10 @@
   const PIXEL_ID = '1922084565843594';
   const products = {
     'punto-de-quiebre': { id: 'punto-de-quiebre', name: 'Punto de Quiebre', value: 9.90 },
-    'komvii-partners': { id: 'komvii-partners', name: 'Komvii Partners', value: 297 }
+    'komvii-partners': { id: 'komvii-partners', name: 'Komvii Partners', value: 297 },
+    'productores-premium': { id: 'productores-premium', name: 'Productores Premium', value: 15 }
   };
-  const product = document.body.dataset.product === 'komvii-partners'
-    ? products['komvii-partners'] : products['punto-de-quiebre'];
+  const product = products[document.body.dataset.product] || products['punto-de-quiebre'];
   const isTest = new URLSearchParams(location.search).get('meta_test') === '1';
   let tracking = false;
   let pixelLoaded = false;

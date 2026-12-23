@@ -118,7 +118,7 @@
       '.deliverables-heading > *', '.deliverables-list > article', '.before-after-section h2', '.before-panel', '.after-panel',
       '.execution > div:first-child > *', '.execution-path > div', '.mentor-copy > *', '.offer-copy > *', '.offer-card',
       '.guarantee > div:last-child > *', '.faq > div:first-child > *', '.faq-list details', '.final-inner > *',
-      '.thank-you-main [data-reveal]', '.partners-page [data-reveal]'
+      '.thank-you-main [data-reveal]', '.partners-page [data-reveal]', '.premium-page [data-reveal]'
     ].join(',');
     const targets = [...document.querySelectorAll(revealSelector)];
     const revealObserver = new IntersectionObserver(entries => {
