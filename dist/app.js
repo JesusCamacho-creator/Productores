@@ -98,59 +98,186 @@
   }
   function startKomviiAnalytics() {
     try {
+      if (navigator.webdriver) return;
+      const ua = (navigator.userAgent || '').toLowerCase();
+      if (/bot|crawler|spider|headlesschrome|lighthouse|facebookexternalhit|facebot|meta-externalagent|whatsapp|telegrambot/.test(ua)) return;
       const trackUrl = 'https://dashboard.komvii-afiliados.com/api/track?token=whk_1f571d9e731b419c8ec48dda63592ec0&funnel=producers';
-      const ua = navigator.userAgent.toLowerCase();
-      const device = /ipad|tablet|playbook|silk/.test(ua) || (/android/.test(ua) && !/mobile/.test(ua))
-        ? 'tablet'
-        : (/mobi|iphone|ipod|android|blackberry|iemobile|opera mini/.test(ua) || window.innerWidth < 768 ? 'mobile' : 'desktop');
-      const key = 'hit_producers_' + new Date().toISOString().slice(0, 10);
-      const isNew = !localStorage.getItem(key);
-      if (isNew) localStorage.setItem(key, '1');
-      const page = window.location.pathname;
-      const startedAt = Date.now();
-      let sentEngagement = false;
-      fetch(trackUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          event: 'pageview',
-          page,
-          referrer: document.referrer || '',
-          query: window.location.search || '',
-          unique: isNew,
-          device,
-          funnel: 'producers'
-        }),
-        keepalive: true
-      }).catch(() => {});
-      const sendEngagement = () => {
-        if (sentEngagement) return;
-        sentEngagement = true;
-        const durationSeconds = Math.round((Date.now() - startedAt) / 1000);
+
+      function detectDevice() {
+        if (/ipad|tablet|playbook|silk/.test(ua) || (/android/.test(ua) && !/mobile/.test(ua)) || (/macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'tablet';
+        if (/mobi|iphone|ipod|android|blackberry|iemobile|opera mini/.test(ua) || ((navigator.maxTouchPoints || 0) > 0 && window.innerWidth < 768)) return 'mobile';
+        return 'desktop';
+      }
+
+      function caracasDay() {
+        try {
+          return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Caracas', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+        } catch {
+          return new Date().toLocaleDateString('en-CA');
+        }
+      }
+
+      const memStore = {};
+      function getFlag(k) {
+        try { return localStorage.getItem(k); } catch {
+          try { return sessionStorage.getItem(k); } catch { return memStore[k] || null; }
+        }
+      }
+      function setFlag(k, v) {
+        try { localStorage.setItem(k, v); } catch {
+          try { sessionStorage.setItem(k, v); } catch { memStore[k] = v; }
+        }
+      }
+
+      function postEvent(payload, preferBeacon) {
+        const body = JSON.stringify(payload);
+        if (preferBeacon && navigator.sendBeacon) {
+          try {
+            if (navigator.sendBeacon(trackUrl, new Blob([body], { type: 'text/plain;charset=UTF-8' }))) return;
+          } catch {}
+        }
         fetch(trackUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ event: 'engagement', page, device, durationSeconds, under30s: durationSeconds < 30, funnel: 'producers' }),
+          body,
           keepalive: true
         }).catch(() => {});
-      };
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'hidden') sendEngagement();
-      });
-      window.addEventListener('pagehide', sendEngagement);
-      const sendCheckout = () => {
-        fetch(trackUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ event: 'checkout_initiated', page, device, funnel: 'producers' }),
-          keepalive: true
-        }).catch(() => {});
-      };
-      window.trackKomviiCheckout = sendCheckout;
-      document.addEventListener('click', event => {
-        const target = event.target && event.target.closest ? event.target.closest('[data-track-checkout]') : null;
-        if (target) sendCheckout();
-      });
+      }
+
+      function init() {
+        const dev = detectDevice();
+        let currentPage = window.location.pathname || '/';
+        let visibleMs = 0;
+        let visibleSince = document.visibilityState === 'hidden' ? null : Date.now();
+        let sentFirstSample = false;
+        let sentUnder30 = false;
+        let upgradedOver30 = false;
+        let flushedSec = 0;
+        let lastCheckoutAt = 0;
+
+        function sendPageView(page) {
+          const now = Date.now();
+          const prev = window.__kvLastPv;
+          if (prev && prev.page === page && now - prev.ts < 2000) return;
+          window.__kvLastPv = { page, ts: now };
+
+          const day = caracasDay();
+          const uKey = 'kv_u_producers_' + day;
+          const pKey = 'kv_p_producers_' + page + '_' + day;
+          const isNew = !getFlag(uKey);
+          const isPageNew = !getFlag(pKey);
+          if (isNew) setFlag(uKey, '1');
+          if (isPageNew) setFlag(pKey, '1');
+
+          postEvent({
+            event: 'pageview',
+            page,
+            referrer: document.referrer || '',
+            query: window.location.search || '',
+            unique: isNew,
+            pageUnique: isPageNew,
+            device: dev,
+            funnel: 'producers'
+          }, false);
+        }
+
+        function flushEngagement(preferBeacon) {
+          const now = Date.now();
+          if (visibleSince !== null) {
+            visibleMs += Math.max(0, now - visibleSince);
+            visibleSince = document.visibilityState === 'hidden' ? null : now;
+          }
+          const totalSec = Math.min(3600, Math.round(visibleMs / 1000));
+          const delta = Math.max(0, totalSec - flushedSec);
+          if (!sentFirstSample && totalSec === 0 && !preferBeacon) return;
+          if (sentFirstSample && delta < 1 && !(sentUnder30 && !upgradedOver30 && totalSec >= 30)) return;
+
+          const isFirst = !sentFirstSample;
+          const isUpgrade = !isFirst && sentUnder30 && !upgradedOver30 && totalSec >= 30;
+          sentFirstSample = true;
+          if (isFirst && totalSec < 30) sentUnder30 = true;
+          if (isUpgrade) upgradedOver30 = true;
+          flushedSec = totalSec;
+
+          postEvent({
+            event: 'engagement',
+            page: currentPage,
+            device: dev,
+            durationSeconds: totalSec,
+            deltaSeconds: delta,
+            under30s: totalSec < 30,
+            isFirstSample: isFirst,
+            upgradedOver30s: isUpgrade,
+            funnel: 'producers'
+          }, preferBeacon);
+        }
+
+        function onRouteChange() {
+          const nextPage = window.location.pathname || '/';
+          if (nextPage === currentPage) return;
+          flushEngagement(true);
+          currentPage = nextPage;
+          visibleMs = 0;
+          visibleSince = document.visibilityState === 'hidden' ? null : Date.now();
+          sentFirstSample = false;
+          sentUnder30 = false;
+          upgradedOver30 = false;
+          flushedSec = 0;
+          sendPageView(currentPage);
+        }
+
+        sendPageView(currentPage);
+
+        const timer = window.setInterval(() => {
+          if (document.visibilityState !== 'hidden') flushEngagement(false);
+        }, 30000);
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'hidden') {
+            flushEngagement(true);
+          } else {
+            visibleSince = Date.now();
+          }
+        });
+        window.addEventListener('pagehide', () => {
+          window.clearInterval(timer);
+          flushEngagement(true);
+        });
+        window.addEventListener('popstate', onRouteChange);
+
+        if (!window.__kvHistoryHooked) {
+          window.__kvHistoryHooked = true;
+          const origPush = history.pushState;
+          const origReplace = history.replaceState;
+          history.pushState = function() {
+            origPush.apply(this, arguments);
+            window.dispatchEvent(new Event('kv:routechange'));
+          };
+          history.replaceState = function() {
+            origReplace.apply(this, arguments);
+            window.dispatchEvent(new Event('kv:routechange'));
+          };
+        }
+        window.addEventListener('kv:routechange', onRouteChange);
+
+        function sendCheckout() {
+          const now = Date.now();
+          if (now - lastCheckoutAt < 1500) return;
+          lastCheckoutAt = now;
+          postEvent({ event: 'checkout_initiated', page: currentPage, device: dev, funnel: 'producers' }, true);
+        }
+        window.trackKomviiCheckout = sendCheckout;
+        document.addEventListener('click', event => {
+          const target = event.target && event.target.closest ? event.target.closest('[data-track-checkout]') : null;
+          if (target) sendCheckout();
+        });
+      }
+
+      if (document.prerendering) {
+        document.addEventListener('prerenderingchange', init, { once: true });
+      } else {
+        init();
+      }
     } catch {}
   }
   propagateCheckoutParams();
